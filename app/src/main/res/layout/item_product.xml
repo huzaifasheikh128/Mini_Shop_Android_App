@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="@color/shop_surface"
+    android:descendantFocusability="blocksDescendants">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Headphones"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/shop_text"/>
+
+        <TextView
+            android:id="@+id/txtProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rs. 2500"
+            android:textSize="15sp"
+            android:textColor="@color/shop_text"/>
+    </LinearLayout>
+
+
+    <ImageButton
+        android:id="@+id/btnProductMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_menu_more"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Product options"
+        android:scaleType="center"
+        android:tint="@color/shop_text"
+        android:longClickable="false"
+        android:focusable="false"/>
+
+
+</LinearLayout>
