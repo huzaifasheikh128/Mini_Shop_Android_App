@@ -3,19 +3,12 @@ package com.example.weblogin;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
+
 public class CartActivity extends AppCompatActivity {
-
-    // Sample products
-    static String[] names = {
-            "Headphones", "Smart Watch", "Sneakers", "Backpack"
-    };
-
-    static int[] prices = {2500, 4500, 3500, 1800};
-
-    // Quantity of each product
-    static int[] quantities = {0, 0, 0, 0};
 
     TextView txtItems, txtTotal;
     Button btnClearCart, btnBack;
@@ -32,41 +25,51 @@ public class CartActivity extends AppCompatActivity {
 
         showCart();
 
+        // Clear all cart quantities
         btnClearCart.setOnClickListener(v -> {
-            for (int i = 0; i < quantities.length; i++) {
-                quantities[i] = 0;
+
+            ArrayList<Product> products = ProductData.getProducts();
+
+            for (Product product : products) {
+                product.setQuantity(0);
             }
 
             showCart();
         });
 
+        // Return to previous screen
         btnBack.setOnClickListener(v -> finish());
     }
 
+    // Display cart items and calculate total
     void showCart() {
 
-        String items = "";
+        StringBuilder items = new StringBuilder();
         int total = 0;
 
-        for (int i = 0; i < names.length; i++) {
+        ArrayList<Product> products = ProductData.getProducts();
 
-            if (quantities[i] > 0) {
+        for (Product product : products) {
 
-                int amount = prices[i] * quantities[i];
+            if (product.getQuantity() > 0) {
 
-                items += names[i] + "\n";
-                items += "Quantity: " + quantities[i] + "\n";
-                items += "Price: Rs. " + amount + "\n\n";
+                int amount = product.getPrice() * product.getQuantity();
+
+                items.append(product.getName()).append("\n");
+                items.append("Quantity: ")
+                        .append(product.getQuantity()).append("\n");
+                items.append("Price: Rs. ")
+                        .append(amount).append("\n\n");
 
                 total += amount;
             }
         }
 
-        if (items.isEmpty()) {
-            items = "Your cart is empty";
+        if (items.length() == 0) {
+            items.append("Your cart is empty");
         }
 
-        txtItems.setText(items);
+        txtItems.setText(items.toString());
         txtTotal.setText("Total: Rs. " + total);
     }
 }
