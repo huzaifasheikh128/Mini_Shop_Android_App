@@ -1,43 +1,76 @@
-
 # Mini Shop Android Application
 
-## Description
-Mini Shop is a basic shopping application developed
-using Android Studio, Java, and XML.
+## Project Overview
 
-## Features
-- Splash Screen
-- Login and Registration
-- Forgot and Reset Password
-- Landing Screen with GridLayout
-- Products Screen
-- Add to Cart functionality
-- Shopping Cart with total price
-- Profile Screen and Logout
-- Light and Dark Mode support
+Mini Shop is an Android shopping application developed using Java and XML in Android Studio. It allows users to browse products, add products to a shopping cart, manage products, and navigate between different application screens.
 
-## Technologies
+This project was initially developed for Mobile Application Development Assignment 2 and extended for Assignment 3.
+
+## Technologies Used
+
 - Java
 - XML
 - Android Studio
-- Android Resources
-- Explicit Intents
+- Android SDK
+- ListView and Custom ArrayAdapter
+- ArrayList for internal product data
+- Android Menus
+- Material Components
 
-## Navigation Flow
-Splash → Login → Landing Screen
+## Main Features
 
-Landing Screen → Products → Shopping Cart
+### Assignment 2 Features
 
-Landing Screen → Profile → Logout
+- Splash Screen
+- Login and Registration
+- Forgot Password and Reset Password
+- Landing Page
+- Product Listing
+- Shopping Cart
+- Profile Screen
+- Light and Dark Theme Support
 
-Login → Register
+### Assignment 3 Features
 
-Login → Forgot Password → Reset Password
+1. **Custom Adapter:** Displays products using a custom ListView and ArrayAdapter.
+2. **Internal Data Source:** Stores product information using an ArrayList of Product objects.
+3. **Options Menu:** Provides navigation and logout options.
+4. **Context Menu:** Opens when the user long-presses a product.
+5. **Popup Menu:** Opens through the three-dot button beside each product.
+6. **Tab Navigation:** Provides Products, Cart and Profile tabs.
+7. **Navigation Drawer:** Provides navigation to Home, Products, Cart, Profile and Logout.
+8. **Product Management:** Supports viewing, editing and deleting products.
+9. **Shopping Cart:** Supports adding products, tracking quantities, calculating totals and clearing the cart.
 
-## Authentication
-Demo login:
-Email: demo@gmail.com
-Password: 123456
+## Product Information
 
-Authentication and password recovery are simulated.
-No backend is required.
+The application initially contains four products:
+
+| Product | Price |
+|---|---:|
+| Headphones | Rs. 2500 |
+| Smart Watch | Rs. 4500 |
+| Sneakers | Rs. 3500 |
+| Backpack | Rs. 1800 |
+
+## Project Structure
+
+- `MainActivity.java` – Main product screen and navigation.
+- `Product.java` – Product model class.
+- `ProductData.java` – Internal product data source.
+- `ProductAdapter.java` – Custom ListView adapter and Popup Menu.
+- `CartActivity.java` – Shopping cart functionality.
+- `item_product.xml` – Custom product row layout.
+- `menu_options.xml` – Options Menu.
+- `drawer_menu.xml` – Navigation Drawer menu.
+
+## How to Run
+
+1. Clone or download this repository.
+2. Open the project in Android Studio.
+3. Allow Gradle synchronization to complete.
+4. Run the application on an Android emulator or physical device.
+
+## GitHub Repository
+
+https://github.com/huzaifasheikh128/Mini_Shop_Android_App
